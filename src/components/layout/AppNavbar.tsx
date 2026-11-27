@@ -80,7 +80,7 @@ export default function AppNavbar({ profile, activeShiftId }: AppNavbarProps) {
                 Lumbung Kopi dan Roti
               </span>
               <span className="text-[11px] text-stone-400 block leading-tight font-medium">
-                POS Kasir Multi-Cabang
+                POS System by Zalff
               </span>
             </div>
           </Link>

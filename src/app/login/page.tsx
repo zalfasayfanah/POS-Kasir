@@ -119,7 +119,7 @@ function LoginForm() {
           Lumbung Kopi dan Roti
         </h1>
         <p className="mt-1 text-sm text-stone-600 font-medium">
-          Aplikasi Kasir (POS) Multi-Cabang · Tebet, Bintaro, Depok
+          Kasir Multi-Cabang by Zalff
         </p>
       </div>
 

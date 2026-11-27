@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import TableOrderAlert from './TableOrderAlert';
 import TableQrGeneratorModal from './TableQrGeneratorModal';
+import PendingTableOrdersBell from './PendingTableOrdersBell';
 import { formatRupiah } from '@/lib/utils';
 import Link from 'next/link';
 
@@ -316,13 +317,20 @@ export default function PosClient({
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap justify-end">
           <div className="text-right hidden sm:block">
             <p className="text-[11px] text-stone-400 font-medium">Modal Awal Laci</p>
             <p className="text-sm font-bold font-mono text-stone-800">
               {formatRupiah(activeShift.kas_awal)}
             </p>
           </div>
+
+          {/* Lonceng Notifikasi Pesanan Meja (Bayar Tunai) */}
+          <PendingTableOrdersBell
+            cabangId={profile.cabang_id || activeShift.cabang_id}
+            activeShiftId={activeShift.id}
+            onOpenReceipt={setActiveReceipt}
+          />
 
           <button
             type="button"

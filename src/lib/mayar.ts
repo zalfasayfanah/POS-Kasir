@@ -93,15 +93,28 @@ export async function createMayarInvoice(options: CreateInvoiceOptions): Promise
     })),
   };
 
-  const res = await fetch(`${MAYAR_BASE_URL}/invoices/create`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-    cache: 'no-store',
-  });
+  let res: Response;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    res = await fetch(`${MAYAR_BASE_URL}/invoices/create`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+  } catch (err: any) {
+    if (err.name === 'AbortError' || err.message?.includes('fetch failed')) {
+      throw new Error('Koneksi ke gateway Mayar Sandbox (api.mayar.io) timeout. Server Mayar Sandbox saat ini sedang gangguan/offline.');
+    }
+    throw err;
+  }
 
   const body = await res.json().catch(() => null);
 
@@ -142,14 +155,27 @@ export async function getMayarInvoice(invoiceId: string): Promise<MayarInvoiceRe
     throw new Error('MAYAR_API_KEY belum dikonfigurasi di environment variable.');
   }
 
-  const res = await fetch(`${MAYAR_BASE_URL}/invoices/${invoiceId}`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    cache: 'no-store',
-  });
+  let res: Response;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    res = await fetch(`${MAYAR_BASE_URL}/invoices/${invoiceId}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+  } catch (err: any) {
+    if (err.name === 'AbortError' || err.message?.includes('fetch failed')) {
+      throw new Error('Koneksi ke gateway Mayar Sandbox (api.mayar.io) timeout. Server Mayar Sandbox saat ini sedang gangguan/offline.');
+    }
+    throw err;
+  }
 
   const body = await res.json().catch(() => null);
 
@@ -203,14 +229,27 @@ export async function getMayarInvoicesList(pageSize: number = 100): Promise<Maya
     throw new Error('MAYAR_API_KEY belum dikonfigurasi di environment variable.');
   }
 
-  const res = await fetch(`${MAYAR_BASE_URL}/invoices?pageSize=${pageSize}`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    cache: 'no-store',
-  });
+  let res: Response;
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    res = await fetch(`${MAYAR_BASE_URL}/invoices?pageSize=${pageSize}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+  } catch (err: any) {
+    if (err.name === 'AbortError' || err.message?.includes('fetch failed')) {
+      throw new Error('Koneksi ke gateway Mayar Sandbox (api.mayar.io) timeout. Server Mayar Sandbox saat ini sedang gangguan/offline.');
+    }
+    throw err;
+  }
 
   const body = await res.json().catch(() => null);
 

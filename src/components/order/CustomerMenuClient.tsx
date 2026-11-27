@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import CustomerCartDrawer, { CustomerCartItem } from './CustomerCartDrawer';
 import CustomerQrisModal from './CustomerQrisModal';
+import CustomerCashWaitingModal from './CustomerCashWaitingModal';
 import { buatPesananSelfServiceAction } from '@/app/actions/self-service';
 import { toast } from 'sonner';
 
@@ -58,6 +59,22 @@ export default function CustomerMenuClient({
     nomorStruk: string;
     total: number;
     invoice: any;
+  } | null>(null);
+
+  // State Modal Bayar Tunai di Kasir (Fallback saat Mayar Offline)
+  const [activeCashData, setActiveCashData] = useState<{
+    transaksiId: string;
+    nomorStruk: string;
+    nomorMeja: string;
+    namaPelanggan: string;
+    total: number;
+    items: Array<{
+      produk_id: string;
+      nama: string;
+      jumlah: number;
+      harga_satuan: number;
+      subtotal: number;
+    }>;
   } | null>(null);
 
   const categories = [
@@ -178,21 +195,37 @@ export default function CustomerMenuClient({
         })),
       });
 
-      if (!res.success || !res.transaksiId || !res.invoice) {
+      if (!res.success || !res.transaksiId) {
         toast.error(res.error || 'Gagal memproses pesanan.');
         return;
       }
 
-      toast.success(res.message || 'Tagihan QRIS berhasil dibuat!');
       setIsDrawerOpen(false);
 
-      // Buka modal pembayaran QRIS
-      setActiveQrisData({
-        transaksiId: res.transaksiId,
-        nomorStruk: res.nomorStruk || '-',
-        total: res.total || subtotal,
-        invoice: res.invoice,
-      });
+      if (res.paymentMode === 'tunai_kasir') {
+        // Mode Fallback: Pembayaran Tunai di Kasir karena QRIS Mayar Offline
+        toast.warning('Layanan QRIS Mayar sedang offline. Silakan lakukan pembayaran tunai di kasir.', {
+          duration: 6000,
+        });
+
+        setActiveCashData({
+          transaksiId: res.transaksiId,
+          nomorStruk: res.nomorStruk || '-',
+          nomorMeja: res.nomorMeja || nomorMeja,
+          namaPelanggan: res.namaPelanggan || namaPelanggan,
+          total: res.total || subtotal,
+          items: res.items || [],
+        });
+      } else if (res.invoice) {
+        // Mode QRIS Mayar Normal
+        toast.success(res.message || 'Tagihan QRIS berhasil dibuat!');
+        setActiveQrisData({
+          transaksiId: res.transaksiId,
+          nomorStruk: res.nomorStruk || '-',
+          total: res.total || subtotal,
+          invoice: res.invoice,
+        });
+      }
     } catch (err: any) {
       toast.error(`Terjadi kendala: ${err?.message || err}`);
     } finally {
@@ -434,6 +467,25 @@ export default function CustomerMenuClient({
           }}
           onClose={() => {
             setActiveQrisData(null);
+          }}
+        />
+      )}
+
+      {/* Modal Tanda Pesanan Bayar Tunai di Kasir (Fallback Mayar Offline) */}
+      {activeCashData && (
+        <CustomerCashWaitingModal
+          transaksiId={activeCashData.transaksiId}
+          nomorStruk={activeCashData.nomorStruk}
+          nomorMeja={activeCashData.nomorMeja}
+          namaPelanggan={activeCashData.namaPelanggan}
+          total={activeCashData.total}
+          items={activeCashData.items}
+          onFinish={() => {
+            handleClearCart();
+            setActiveCashData(null);
+          }}
+          onClose={() => {
+            setActiveCashData(null);
           }}
         />
       )}

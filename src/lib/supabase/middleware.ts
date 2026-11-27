@@ -85,7 +85,13 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(url);
     }
 
-    // 3.3 ROUTE GUARD: Periksa wewenang URL sesuai peran
+    // 3.3 Halaman publik (seperti /order self-service) dapat diakses bebas oleh siapa pun
+    // termasuk akun staf/kasir yang sedang login di perangkat tersebut
+    if (pathname.startsWith('/order')) {
+      return supabaseResponse;
+    }
+
+    // 3.4 ROUTE GUARD: Periksa wewenang URL sesuai peran
     // Helper untuk mencocokkan route secara presisi (cocok tepat atau sub-path dengan trailing slash '/')
     const matchesRoute = (baseRoute: string, path: string) =>
       path === baseRoute || path.startsWith(baseRoute + '/');
