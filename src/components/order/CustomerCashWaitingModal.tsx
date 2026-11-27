@@ -5,6 +5,7 @@ import type { Transaksi } from '@/types/database';
 import { formatRupiah } from '@/lib/utils';
 import { cekStatusPesananSelfServiceAction } from '@/app/actions/self-service';
 import { createClient } from '@/lib/supabase/client';
+import { playOrderSuccessSound } from '@/lib/audio';
 import { 
   CheckCircle2, 
   Clock, 
@@ -70,6 +71,9 @@ export default function CustomerCashWaitingModal({
             if (row.status === 'lunas') {
               setStatus('lunas');
               setPaidTrx(row as Transaksi);
+              try {
+                playOrderSuccessSound();
+              } catch {}
               toast.success('Pembayaran Tunai Diterima Kasir!', {
                 description: `Pesanan Meja ${nomorMeja} resmi disahkan & sedang disiapkan.`,
                 duration: 5000,

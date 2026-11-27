@@ -7,6 +7,7 @@ import {
   konfirmasiBayarTunaiMejaAction, 
   batalkanPesananMejaAction 
 } from '@/app/actions/self-service';
+import { playOrderSuccessSound } from '@/lib/audio';
 import { 
   X, 
   Banknote, 
@@ -73,6 +74,9 @@ export default function BayarTunaiMejaModal({
         }
 
         toast.success(res.message || 'Pembayaran berhasil dikonfirmasi lunas!');
+        try {
+          playOrderSuccessSound();
+        } catch {}
         onSuccess(res.transaksi);
       } catch (err: any) {
         toast.error(`Terjadi kendala: ${err?.message || err}`);

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import type { Transaksi } from '@/types/database';
 import { createClient } from '@/lib/supabase/client';
 import { getPendingTableOrdersAction } from '@/app/actions/self-service';
-import { playChimeSound } from '@/lib/audio';
+import { playPendingTableOrderSound } from '@/lib/audio';
 import { formatRupiah } from '@/lib/utils';
 import { 
   Bell, 
@@ -35,16 +35,35 @@ export default function PendingTableOrdersBell({
   const [selectedOrder, setSelectedOrder] = useState<Transaksi | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const processedRef = useRef<Set<string>>(new Set());
+  const isInitialLoadRef = useRef<boolean>(true);
 
-  // Load awal daftar pesanan meja yang menunggu bayar tunai
+  // Load daftar pesanan meja yang menunggu bayar tunai
   const fetchOrders = async () => {
     try {
       const res = await getPendingTableOrdersAction(cabangId);
       if (res.success && res.orders) {
         setOrders(res.orders);
-        // Daftarkan id yang sudah ada agar tidak memicu chime berulang kali
-        for (const o of res.orders) {
-          processedRef.current.add(o.id);
+
+        if (isInitialLoadRef.current) {
+          // Pertama kali halaman dibuka: simpan riwayat id transaksi lama agar tidak berbunyi ulang saat reload
+          for (const o of res.orders) {
+            processedRef.current.add(o.id);
+          }
+          isInitialLoadRef.current = false;
+        } else {
+          // Polling berkala: jika terdeteksi pesanan meja baru yang belum diproses, bunyikan nada lonceng meja!
+          for (const o of res.orders) {
+            if (!processedRef.current.has(o.id)) {
+              processedRef.current.add(o.id);
+              try {
+                playPendingTableOrderSound();
+              } catch {}
+              toast.warning(`🔔 Pesanan Meja ${o.nomor_meja || '-'} Menunggu Bayar Tunai!`, {
+                description: `${o.nama_pelanggan || 'Pelanggan'} · ${formatRupiah(o.total)}`,
+                duration: 8000,
+              });
+            }
+          }
         }
       }
     } catch {
@@ -70,18 +89,17 @@ export default function PendingTableOrdersBell({
         async (payload: any) => {
           const row = payload.new;
           if (!row) {
-            // Delete event
             fetchOrders();
             return;
           }
 
           if (row.sumber_pesanan === 'self_service') {
             if (row.status === 'menunggu_bayar') {
-              // Jika belum pernah dibunyikan chime-nya
+              // Jika pesanan belum pernah dibunyikan loncengnya
               if (!processedRef.current.has(row.id)) {
                 processedRef.current.add(row.id);
                 try {
-                  playChimeSound();
+                  playPendingTableOrderSound();
                 } catch {}
                 toast.warning(`🔔 Pesanan Meja ${row.nomor_meja || '-'} Menunggu Bayar Tunai!`, {
                   description: `${row.nama_pelanggan || 'Pelanggan'} · ${formatRupiah(row.total)}`,
@@ -101,8 +119,8 @@ export default function PendingTableOrdersBell({
       )
       .subscribe();
 
-    // Backup Polling setiap 6 detik
-    const timer = setInterval(fetchOrders, 6000);
+    // Backup Polling setiap 4 detik untuk memastikan respon cepat
+    const timer = setInterval(fetchOrders, 4000);
 
     return () => {
       supabase.removeChannel(channel);
