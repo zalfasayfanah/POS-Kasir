@@ -14,8 +14,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Lumbung Kopi dan Roti - POS System by Zalff',
-  description: 'Sistem Kasir (POS) Multi-Cabang Lumbung Kopi dan Roti by Zalff',
+  title: 'Kasirra - One Platform, Multiple Branches',
+  description: 'Sistem Kasir (POS) Multi-Cabang Kasirra - One Platform, Multiple Branches',
   robots: {
     index: false,
     follow: false,

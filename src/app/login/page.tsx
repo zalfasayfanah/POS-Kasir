@@ -4,15 +4,15 @@ import React, { useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { loginAction } from '@/app/auth/actions';
 import { toast } from 'sonner';
-import { 
-  Coffee, 
-  Lock, 
-  Mail, 
-  Eye, 
-  EyeOff, 
-  ShieldAlert, 
-  UserCheck, 
-  Store, 
+import {
+  Coffee,
+  Lock,
+  Mail,
+  Eye,
+  EyeOff,
+  ShieldAlert,
+  UserCheck,
+  Store,
   ArrowRight,
   AlertCircle
 } from 'lucide-react';
@@ -112,20 +112,24 @@ function LoginForm() {
     <div className="min-h-screen bg-stone-100 flex flex-col justify-center py-8 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         {/* Brand Icon & Heading */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-700 text-amber-50 shadow-lg shadow-amber-900/20 mb-3">
-          <Coffee className="w-9 h-9" />
+        <div className="inline-flex items-center justify-center mb-2">
+          <img
+            src="/images/LogoKasirra.png"
+            alt="Logo Kasirra"
+            className="w-20 h-20 object-contain drop-shadow-md"
+          />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
-          Lumbung Kopi dan Roti
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+          Kasirra
         </h1>
         <p className="mt-1 text-sm text-stone-600 font-medium">
-          Kasir Multi-Cabang by Zalff
+          One Platform, Multiple Branches.
         </p>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-xl px-4">
         <div className="bg-white py-8 px-6 shadow-xl shadow-stone-300/50 rounded-2xl border border-stone-200 sm:px-10">
-          
+
           {/* Error Banner */}
           {errorMessage && (
             <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3 animate-in fade-in">
@@ -196,8 +200,7 @@ function LoginForm() {
                 </>
               ) : (
                 <>
-                  Masuk ke Aplikasi
-                  <ArrowRight className="w-4 h-4" />
+                  Masuk
                 </>
               )}
             </button>
@@ -219,11 +222,10 @@ function LoginForm() {
                   key={acc.email}
                   type="button"
                   onClick={() => handleSelectAccount(acc.email)}
-                  className={`p-2.5 rounded-xl border text-left text-xs transition flex flex-col justify-between hover:scale-[1.01] active:scale-[0.99] ${
-                    email === acc.email
+                  className={`p-2.5 rounded-xl border text-left text-xs transition flex flex-col justify-between hover:scale-[1.01] active:scale-[0.99] ${email === acc.email
                       ? 'border-amber-600 bg-amber-50 ring-2 ring-amber-500/20'
                       : 'border-stone-200 bg-stone-50 hover:bg-stone-100 hover:border-stone-300'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span className="font-semibold text-stone-900 truncate">{acc.name}</span>
@@ -248,8 +250,8 @@ function LoginForm() {
         </div>
 
         {/* Footer info */}
-        <div className="mt-4 text-center text-xs text-stone-500">
-          Internal POS System · Keamanan dijaga oleh Supabase Auth & Row Level Security (RLS)
+        <div className="mt-4 text-center text-xs text-stone-500 font-medium">
+          created by zalfasayfanah
         </div>
       </div>
     </div>

@@ -178,9 +178,9 @@ export default function TableQrGeneratorModal({
                 >
                   {/* Brand Header */}
                   <div className="space-y-0.5">
-                    <div className="flex items-center justify-center gap-1.5 text-amber-900 font-black text-xs tracking-wider uppercase">
-                      <Coffee className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Lumbung Kopi & Roti</span>
+                    <div className="flex items-center justify-center gap-1.5 text-stone-900 font-black text-xs tracking-wider uppercase">
+                      <img src="/images/LogoKasirra.png" alt="Kasirra" className="w-4 h-4 object-contain" />
+                      <span>Kasirra</span>
                     </div>
                     <p className="text-[10px] text-stone-500 font-medium font-sans">
                       Cabang {currentCabang.nama}

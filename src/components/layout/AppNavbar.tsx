@@ -72,15 +72,19 @@ export default function AppNavbar({ profile, activeShiftId }: AppNavbarProps) {
           
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-10 h-10 rounded-xl bg-amber-600 flex items-center justify-center text-white shadow-md shadow-amber-950/40 group-hover:bg-amber-500 transition">
-              <Coffee className="w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+              <img
+                src="/images/LogoKasirra.png"
+                alt="Logo Kasirra"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
-              <span className="font-bold text-base tracking-tight text-white block leading-tight">
-                Lumbung Kopi dan Roti
+              <span className="font-extrabold text-base tracking-tight text-white block leading-tight">
+                Kasirra
               </span>
               <span className="text-[11px] text-stone-400 block leading-tight font-medium">
-                POS System by Zalff
+                One Platform, Multiple Branches
               </span>
             </div>
           </Link>

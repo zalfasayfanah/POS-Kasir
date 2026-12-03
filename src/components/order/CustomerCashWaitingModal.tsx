@@ -199,7 +199,7 @@ export default function CustomerCashWaitingModal({
                   <span>Silakan Kembali Duduk</span>
                 </div>
                 <p className="text-[11.5px] text-emerald-800 leading-relaxed">
-                  Pesanan akan langsung diantar oleh kru kami ke <strong>Meja {nomorMeja}</strong>. Selamat menikmati hidangan Lumbung Kopi & Roti!
+                  Pesanan akan langsung diantar oleh kru kami ke <strong>Meja {nomorMeja}</strong>. Selamat menikmati hidangan di Kasirra!
                 </p>
               </div>
 

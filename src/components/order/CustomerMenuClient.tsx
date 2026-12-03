@@ -239,13 +239,17 @@ export default function CustomerMenuClient({
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 px-4 py-3.5 shadow-xs">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-amber-800 text-amber-100 flex items-center justify-center font-black shadow-sm shrink-0">
-              <Coffee className="w-5 h-5 text-amber-300" />
+            <div className="w-10 h-10 rounded-2xl overflow-hidden flex items-center justify-center shrink-0">
+              <img
+                src="/images/LogoKasirra.png"
+                alt="Logo Kasirra"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <h1 className="font-extrabold text-stone-950 text-sm sm:text-base leading-tight truncate">
-                  Lumbung Kopi & Roti
+                  Kasirra
                 </h1>
               </div>
               <p className="text-[11px] text-stone-500 font-medium truncate">
